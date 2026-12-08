@@ -75,6 +75,7 @@ def load(dataset, date):
         df.to_sql(dataset, conn, schema="staging", if_exists="append", index=False)
     log.info("Loaded %d rows into staging.%s for %s", len(df), dataset, date)
 
+
 def load_reference(dataset):
     src = Path("data/source") / REFERENCE_FILES[dataset]
     if not src.exists():
@@ -94,6 +95,7 @@ def load_reference(dataset):
         df.to_sql(dataset, conn, schema="staging", if_exists="append", index=False)
     log.info("Loaded %d rows into staging.%s", len(df), dataset)
     
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("dataset", choices=list(TABLES))
