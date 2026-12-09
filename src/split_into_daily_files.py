@@ -70,12 +70,12 @@ def main():
     items_by_day = group_by_date(items, lambda r: order_dates[r["order_id"]])
 
     write_daily_files(orders_by_day, order_fields, INBOX_DIR / "orders")
-    write_daily_files(items_by_day, item_fields, INBOX_DIR / "items")       
+    write_daily_files(items_by_day, item_fields, INBOX_DIR / "order_items")       
 
 
     #Rows should be same or equal rows in the source vs disk
     order_on_disk = count_rows_on_disk(INBOX_DIR / "orders")
-    item_on_disk = count_rows_on_disk(INBOX_DIR / "items")  
+    item_on_disk = count_rows_on_disk(INBOX_DIR / "order_items")  
     if order_on_disk != len(orders):
         raise ValueError(f"Orders on disk {order_on_disk} != source {len(orders)}")
     if item_on_disk != len(items):

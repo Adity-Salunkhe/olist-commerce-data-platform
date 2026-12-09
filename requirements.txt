@@ -1,2 +1,15 @@
 pandas==2.2.3
 pyarrow==26.0.1
+pandas
+pyarrow
+requests
+sqlalchemy
+psycopg2-binary
+python-dotenv
+
+python -m pip freeze | findstr /i "pandas pyarrow requests sqlalchemy psycopg2 dotenv"
+pandas==2.2.3
+psycopg2-binary==2.9.13
+pyarrow==26.0.1
+python-dotenv==1.2.4
+requests==2.34.2
