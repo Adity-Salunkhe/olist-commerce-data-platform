@@ -14,6 +14,11 @@ i.price::numeric(10,2),
 i.freight_value::numeric(10,2)
 FROM staging.order_items i 
 INNER JOIN staging.orders o on i.order_id = o.order_id 
+WHERE NOT EXISTS (
+    SELECT 1 FROM warehouse.rejected r
+    WHERE r.source_table = 'staging.order_items'
+        AND r.order_id = i.order_id
+        AND r.order_item_id = i.order_item_id)
 ON CONFLICT (order_id, order_item_id) DO UPDATE SET
     customer_id = EXCLUDED.customer_id,
     product_id = EXCLUDED.product_id,
