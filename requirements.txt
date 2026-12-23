@@ -6,6 +6,7 @@ requests
 sqlalchemy
 psycopg2-binary
 python-dotenv
+pytest 9.1.1
 
 python -m pip freeze | findstr /i "pandas pyarrow requests sqlalchemy psycopg2 dotenv"
 pandas==2.2.3

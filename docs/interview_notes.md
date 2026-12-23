@@ -21,3 +21,14 @@ Reference data (customers, products): a full list that gets replaced, so full re
 Why the full refresh stays safe: you delete and insert inside one transaction, so a crash never leaves the table empty or half-loaded.
 
 In real systems, a full refresh isn't always the answer. If the customer table had 500 million rows, you'd load only the changed rows instead (an "incremental" load). Here, the files are small and static, so the simple way is right.   
+
+
+4. question:why do the tests insert their own fake rows instead of relying on the real data?
+Why tests insert their own fake rows
+
+Known input, known answer. To test "a negative price is rejected", you need a row with a negative price. Your real data has none, so a test that relied on it would find nothing and prove nothing.
+A test that can't fail is worthless. On your real data, the reject rules found 0 rows. A test built on that would pass whether the rule works or is completely broken. The fake bad row is what proves the check can catch something.
+Repeatable. Real data changes whenever you load a new day. A fake row gives the same result every run.
+Safe. The tests run inside a transaction that's rolled back, so they can't pollute or damage real data.
+
+Interview version: "I test data quality rules with deliberately bad rows, because on clean production data the rules find nothing, and a test that can't fail proves nothing."
