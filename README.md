@@ -1,4 +1,4 @@
-# Olist Commerce Data Platform
+# Olist Commerce Data Platform:
 
 This project is a local ELT pipeline for the Brazilian e-commerce data from the public Olist dataset (99,441 orders and 112,650 order items).  It splits the static files into daily drops to simulate a daily feed, preserves the source data in Parquet, loads PostgreSQL staging tables, checks data quality, and builds a star-schema warehouse for analytics.
 
